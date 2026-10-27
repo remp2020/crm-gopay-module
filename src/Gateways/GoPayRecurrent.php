@@ -3,6 +3,8 @@
 namespace Crm\GoPayModule\Gateways;
 
 use Crm\PaymentsModule\Models\GatewayFail;
+use Crm\PaymentsModule\Models\Gateways\PaymentInstrumentEnum;
+use Crm\PaymentsModule\Models\Gateways\PaymentInstrumentInterface;
 use Crm\PaymentsModule\Models\Gateways\RecurrentPaymentInterface;
 use Crm\PaymentsModule\Models\Payment\PaymentStatusEnum;
 use Crm\PaymentsModule\Models\RecurrentPaymentFailStop;
@@ -11,7 +13,7 @@ use Nette\Database\Table\ActiveRow;
 use Nette\Utils\DateTime;
 use Tracy\Debugger;
 
-class GoPayRecurrent extends BaseGoPay implements RecurrentPaymentInterface
+class GoPayRecurrent extends BaseGoPay implements RecurrentPaymentInterface, PaymentInstrumentInterface
 {
     public const GATEWAY_CODE = 'gopay_recurrent';
 
@@ -184,5 +186,10 @@ class GoPayRecurrent extends BaseGoPay implements RecurrentPaymentInterface
 
             throw new RecurrentPaymentFailTry();
         }
+    }
+
+    public function getPaymentInstrument(ActiveRow $payment): PaymentInstrumentEnum
+    {
+        return PaymentInstrumentEnum::Card;
     }
 }

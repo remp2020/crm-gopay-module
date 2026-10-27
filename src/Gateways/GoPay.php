@@ -2,7 +2,16 @@
 
 namespace Crm\GoPayModule\Gateways;
 
-class GoPay extends BaseGoPay
+use Crm\PaymentsModule\Models\Gateways\PaymentInstrumentEnum;
+use Crm\PaymentsModule\Models\Gateways\PaymentInstrumentInterface;
+use Nette\Database\Table\ActiveRow;
+
+class GoPay extends BaseGoPay implements PaymentInstrumentInterface
 {
     public const GATEWAY_CODE = 'gopay';
+
+    public function getPaymentInstrument(ActiveRow $payment): PaymentInstrumentEnum
+    {
+        return PaymentInstrumentEnum::OnlinePaymentService;
+    }
 }
