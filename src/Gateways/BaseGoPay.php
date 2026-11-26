@@ -398,7 +398,7 @@ abstract class BaseGoPay extends GatewayAbstract
 
     protected function getError(): ?array
     {
-        if (isset($this->response) && empty($this->response->getData()['errors'])) {
+        if (!isset($this->response) || empty($this->response->getData()['errors'])) {
             return null;
         }
         return reset($this->response->getData()['errors']);

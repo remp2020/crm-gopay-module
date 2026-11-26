@@ -158,7 +158,7 @@ class GoPayRecurrent extends BaseGoPay implements RecurrentPaymentInterface, Pay
             return $err['error_code'];
         }
         // response might not be present if it's already processed payment
-        return $this->response->getData()['state'] ?? null;
+        return $this->response?->getData()['state'] ?? null;
     }
 
     public function getResultMessage(): ?string
@@ -174,7 +174,7 @@ class GoPayRecurrent extends BaseGoPay implements RecurrentPaymentInterface, Pay
             return 'FAILED';
         }
         // response might not be present if it's already processed payment
-        return $this->response->getData()['state'] ?? null;
+        return $this->response?->getData()['state'] ?? null;
     }
 
     protected function checkChargeStatus($payment, $resultCode)
